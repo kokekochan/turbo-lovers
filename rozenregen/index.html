@@ -1006,7 +1006,7 @@ footer {
         Adversarial soundness reproduction on an emerging dependent-type proof checker (<code>Rattle</code> / <code>AnTT</code>) and strict total-cost accounting for computational vouchers (<code>ARF 02</code>).
       </p>
       <ul class="clean">
-        <li><strong>Soundness audit (AnTT):</strong> Clean-cache rebuild reproduced open fault <strong><code>E302</code></strong> (silent proof of <code>False</code> from a true axiom with no warning) and <strong><code>E269</code></strong>; programmatically checked <strong>58</strong> cited source lines (32 GiB compiler omitted locally). Verdict: retain <strong>SPARK</strong> for trusted code.</li>
+        <li><strong>Soundness audit (AnTT):</strong> Clean-cache rebuild reproduced open fault <strong><code>E302</code></strong> (silent proof of <code>False</code> from a true axiom with no warning) and <strong><code>E269</code></strong>; programmatically checked <strong>58</strong> cited source lines (32 GiB compiler omitted locally). Verdict: do not move trusted components to <code>Rattle</code> today; adopt its theorem-statement style and open fault log, and verify formal claims with a real prover rather than pattern-matching scripts.</li>
         <li><strong>ARF 02 (<em>Rechengutscheine</em>):</strong> Separates <strong>net inference savings</strong> (<code>1 − I/B</code>) from <strong>total cost savings</strong> (<code>1 − C₁/C₀</code>) once verification is billed; <strong>11/11</strong> ledger invariants passed, with full replay held cleanly pending fine-resolution timing free of 10 ms CPU-clock quantization.</li>
       </ul>
     </section>
