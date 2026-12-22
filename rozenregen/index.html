@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozenregen — Research Overview</title>
+<meta name="description" content="Falsification-first computational, mixed-signal hardware, and formal verification research under the Rozenregen program.">
+<meta name="theme-color" content="#741022">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EDE4;
+  --fg: #1C1917;
+  --muted: #57534E;
+  --accent: #741022;
+  --accent-soft: #F6E6E9;
+  --border: #E2D9CC;
+  --pass-bg: #E7F4EC;
+  --pass-fg: #14532D;
+  --fail-bg: #FCE8EA;
+  --fail-fg: #881337;
+  --warn-bg: #FEF3C7;
+  --warn-fg: #78350F;
+  --info-bg: #E8EEF9;
+  --info-fg: #1E3A8A;
+  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+[data-theme="night"] {
+  --bg: #141218;
+  --surface: #1C1922;
+  --surface-alt: #24202C;
+  --fg: #EAE6F0;
+  --muted: #A7A2B5;
+  --accent: #E26D82;
+  --accent-soft: #311B24;
+  --border: #322D3D;
+  --pass-bg: #163022;
+  --pass-fg: #86EFAC;
+  --fail-bg: #3A1620;
+  --fail-fg: #FDA4AF;
+  --warn-bg: #362811;
+  --warn-fg: #FDE68A;
+  --info-bg: #1A2640;
+  --info-fg: #93C5FD;
+}
+[data-theme="rose"] {
+  --bg: #741022;
+  --surface: #630D1D;
+  --surface-alt: #550A18;
+  --fg: #F5EEE4;
+  --muted: #E3D2C4;
+  --accent: #F5EEE4;
+  --accent-soft: #8B1B2F;
+  --border: rgba(245, 238, 228, 0.28);
+  --pass-bg: rgba(245, 238, 228, 0.14);
+  --pass-fg: #D9F99D;
+  --fail-bg: rgba(0, 0, 0, 0.25);
+  --fail-fg: #FECDD3;
+  --warn-bg: rgba(245, 238, 228, 0.14);
+  --warn-fg: #FDE68A;
+  --info-bg: rgba(245, 238, 228, 0.14);
+  --info-fg: #E0F2FE;
+}
+@media (monochrome), (update: slow), print {
+  :root, [data-theme="night"], [data-theme="rose"] {
+    --bg: #FFFFFF !important;
+    --surface: #FFFFFF !important;
+    --surface-alt: #F5F5F5 !important;
+    --fg: #000000 !important;
+    --muted: #333333 !important;
+    --accent: #000000 !important;
+    --accent-soft: #EFEFEF !important;
+    --border: #999999 !important;
+  }
+  .theme-bar { display: none !important; }
+}
+* { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; padding: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+code {
+  background: var(--surface-alt);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+header.hero {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.theme-bar {
+  display: inline-flex;
+  gap: 6px;
+}
+.theme-btn {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+.theme-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 74ch;
+  margin: 0 0 18px;
+}
+nav.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+nav.toc a {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  text-decoration: none;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+nav.toc a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.principles-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 24px 0 36px;
+}
+.pillar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.pillar h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-family: var(--mono);
+  color: var(--accent);
+}
+.pillar p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+section {
+  margin-bottom: 44px;
+}
+section h2 {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.study-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+}
+.study-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.study-head h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  margin: 0;
+}
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
+.badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.badge-info { background: var(--info-bg); color: var(--info-fg); }
+
+.question {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+.study-card h4 {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 18px 0 8px;
+}
+.study-card ul {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
+.study-card li {
+  margin-bottom: 6px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.metric {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+.metric .val {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--fg);
+  display: block;
+}
+.metric .lbl {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th, td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--surface-alt);
+  color: var(--fg);
+}
+td.num, th.num {
+  text-align: right;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 14px 0;
+  font-size: 0.94rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="top-row">
+      <span class="eyebrow">Rozenregen Research Program · Public Overview</span>
+      <div class="theme-bar" role="group" aria-label="Color theme">
+        <button class="theme-btn" type="button" data-set-theme="paper" aria-pressed="true">Paper</button>
+        <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+        <button class="theme-btn" type="button" data-set-theme="rose" aria-pressed="false">Himbeergeist</button>
+      </div>
+    </div>
+    <h1>Rozenregen</h1>
+    <p class="subtitle">
+      Falsification-first research across verifiable computational reuse, compact memory handoffs,
+      mixed-signal analog &amp; digital hardware bounds, verifiable native agent harnesses, and
+      formal proof-checker soundness.
+    </p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#arf02">1. ARF 02</a>
+      <a href="#eden">2. Eden E01</a>
+      <a href="#dac">3. DAC-D01</a>
+      <a href="#duet">4. Duet H01</a>
+      <a href="#audit">5. Proof-Checker Audit</a>
+      <a href="#principles">Methodology</a>
+    </nav>
+  </header>
+
+  <div class="principles-strip">
+    <div class="pillar">
+      <h3>Pre-Registered Gates</h3>
+      <p>Every study states hard quantitative pass/fail criteria upfront—conservation laws, Johnson noise ceilings, datasheet limits, or non-interference invariants.</p>
+    </div>
+    <div class="pillar">
+      <h3>Negative Results Retained</h3>
+      <p>Failed analog builds, fragile calibrations, and quantization penalties are preserved verbatim alongside positive firmware and algorithmic discoveries.</p>
+    </div>
+    <div class="pillar">
+      <h3>Verified Boundaries</h3>
+      <p>Simulated bounds are explicitly separated from hardware bench measurements and cross-checked across independent implementations.</p>
+    </div>
+  </div>
+
+  <section id="portfolio">
+    <h2>Research Portfolio at a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Core Question</th>
+            <th>Verified Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. ARF 02</strong><br><span class="mono">Rechengutscheine</span></td>
+            <td>How much model inference—and total end-to-end cost—can structured reuse eliminate after paying for verification?</td>
+            <td><span class="badge badge-pass">11/11 Ledger Checks Pass</span><br>Full replay queued for fine-resolution timing</td>
+          </tr>
+          <tr>
+            <td><strong>2. Eden E01</strong><br><span class="mono">Handoff Preservation</span></td>
+            <td>Can an evolved deterministic rule select 4 compact records (32 B total) that maximize exact task recovery before the next request is known?</td>
+            <td><span class="badge badge-info">Protocol &amp; Evaluator Specified</span><br>Synthetic controls defined; hosted evolution queued</td>
+          </tr>
+          <tr>
+            <td><strong>3. DAC-D01</strong><br><span class="mono">Thermal Tracking</span></td>
+            <td>Can a digital thermal-tracking controller meet 4 V RMS / 132 dBA DR / 122 dBA SINAD targets under &plusmn;25 ppm/K resistor drift?</td>
+            <td><span class="badge badge-fail">Physical Build: STOP (5 Gates)</span><br><span class="badge badge-pass">midk_21_31 Mask Discovered</span><br>4,096 boards · 832.36B slots simulated</td>
+          </tr>
+          <tr>
+            <td><strong>4. Duet H01</strong><br><span class="mono">Native Agent Harness</span></td>
+            <td>Can a compact native x86-64 harness move notes to revised experiments with zero manual copying and byte-level non-interference?</td>
+            <td><span class="badge badge-pass">Contract Verified (29/29 · 100 Worlds)</span><br>Native implementation &amp; literature gate queued</td>
+          </tr>
+          <tr>
+            <td><strong>5. Proof-Checker Audit</strong><br><span class="mono">Rattle / AnTT</span></td>
+            <td>Is an emerging AI-audited compiler and proof-checker toolchain ready to serve as a trusted verification base?</td>
+            <td><span class="badge badge-warn">Not Ready — Retain SPARK</span><br>Reproduced silent false proof (<code>E302</code>) &amp; <code>E269</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="studies">
+    <h2>Active Research Tracks</h2>
+
+    <article class="study-card" id="arf02">
+      <div class="study-head">
+        <h3>1. ARF 02 — <em>Rechengutscheine</em> (Computational Vouchers)</h3>
+        <span class="badge badge-pass">11/11 Ledger Invariants Verified</span>
+      </div>
+      <p class="question">
+        Given a fixed sequence of jobs that must all produce correct outputs, how much model inference can structured reuse eliminate, how much total cost is saved after paying for every check, and can an adaptive feedback loop beat the best fixed reuse policy?
+      </p>
+      <h4>Core Accounting Distinction</h4>
+      <div class="callout">
+        <strong>Net inference savings</strong> (<code>1 &minus; I / B</code>) measure only the reduction in total model work—explicitly charging extra model calls for lookup, verification, repair, learning, and maintenance against baseline <code>B</code>.
+        <strong>Total cost savings</strong> (<code>1 &minus; C<sub>1</sub> / C<sub>0</sub></code>) measure the net reduction in combined model and non-model costs in a common unit. Positive net inference savings can therefore still produce lower—or negative—total cost savings whenever non-model verification overhead exceeds saved model cost.
+      </div>
+      <ul>
+        <li><strong>Verified checks:</strong> All <strong>11 / 11</strong> ledger integrity and accounting unit tests passed (duplicate-job rejection, unit consistency, unmatched-row detection, zero-reference handling, and sum invariants).</li>
+        <li><strong>Next milestone:</strong> Full empirical replay study once fine-resolution CPU timing instrumentation is in place so sub-10 ms per-arm intervals are measured without timer-quantization artifacts.</li>
+      </ul>
+    </article>
+
+    <article class="study-card" id="eden">
+      <div class="study-head">
+        <h3>2. Eden E01 — Blind 32-Byte Handoff Preservation</h3>
+        <span class="badge badge-info">Blind Evaluator Specified</span>
+      </div>
+      <p class="question">
+        When a session ends with room for only four small decisions (32 bytes total, keys included), can an evolved deterministic priority function choose which four records survive the handoff better than simple fixed heuristics?
+      </p>
+      <ul>
+        <li><strong>Blind selection constraint:</strong> Candidate rules are compact JSON expressions over four handoff-time signals (<code>recent</code>, <code>reuse</code>, <code>local</code>, <code>same</code>) and small integer constants. Policies never inspect the next request, reference answers, record values, IDs, raw text, or clocks.</li>
+        <li><strong>Exact-recovery metric:</strong> A downstream request earns 1 point only when every required setting is recovered, averaged hierarchically across handoffs and independent project families (<code>combined_score</code>), tracking both rescued tasks and regressions against baseline.</li>
+        <li><strong>Anti-overfitting guard:</strong> Included synthetic control cases validate the evaluator only and are strictly excluded from being reported as research performance.</li>
+      </ul>
+    </article>
+
+    <article class="study-card" id="dac">
+      <div class="study-head">
+        <h3>3. DAC-D01 — Thermal Tracking &amp; Paired Analog Budget</h3>
+        <span class="badge badge-fail">Full Stereo Analog Build: STOP</span>
+      </div>
+      <p class="question">
+        Can a high-precision stereo DAC architecture with digital thermal tracking simultaneously achieve 4 V RMS output, 132 dBA dynamic range, and 122 dBA SINAD while maintaining robustness under realistic &plusmn;25 ppm/K resistor drift?
+      </p>
+
+      <div class="metric-grid">
+        <div class="metric"><span class="val">4,096</span><span class="lbl">Synthetic boards simulated</span></div>
+        <div class="metric"><span class="val">8,192</span><span class="lbl">Board-rate records</span></div>
+        <div class="metric"><span class="val">832.36B</span><span class="lbl">Measured controller slots</span></div>
+        <div class="metric"><span class="val">0.0002 dB</span><span class="lbl">MNA vs. SPICE agreement</span></div>
+      </div>
+
+      <h4>A. Physical Full Stereo Build — STOP (Five Simultaneous Gate Failures)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Physical / Datasheet Gate</th>
+              <th class="num">Measured / Bounded</th>
+              <th class="num">Target / Req.</th>
+              <th>Margin / Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Output amplitude (10 k&Omega;, 0.50 mod. depth)</td>
+              <td class="num">1.54831 V RMS</td>
+              <td class="num">4.0 V RMS</td>
+              <td><span class="badge badge-fail">&minus;8.244 dB</span> (1.34075 V RMS into 600 &Omega;)</td>
+            </tr>
+            <tr>
+              <td>Thermal dynamic-range ceiling (27 &deg;C)</td>
+              <td class="num">127.5204 dBA</td>
+              <td class="num">132 dBA</td>
+              <td><span class="badge badge-fail">&minus;4.49 dB</span> (127.509 tap-only; 127.503 w/ 3.75 &Omega; switch)</td>
+            </tr>
+            <tr>
+              <td>Small-signal op-amp floor vs. SINAD</td>
+              <td class="num">121.568 dBA</td>
+              <td class="num">122 dBA</td>
+              <td><span class="badge badge-fail">&minus;0.43 dB</span> (even at zero distortion &amp; zero jitter)</td>
+            </tr>
+            <tr>
+              <td>Logic interface (<code>SN74LVC2G74</code> at 5 V)</td>
+              <td class="num">V<sub>IH</sub> &ge; 3.5 V</td>
+              <td class="num">3.3 V FPGA I/O</td>
+              <td><span class="badge badge-fail">Incompatible</span> (single flip-flop mismatch)</td>
+            </tr>
+            <tr>
+              <td>Regulator stability (<code>TPS7A94</code> C<sub>NR/SS</sub>)</td>
+              <td class="num">&gt; 4.7595 &mu;F req.</td>
+              <td class="num">0.47 &mu;F spec.</td>
+              <td><span class="badge badge-fail">Unstable</span> (plus 49.96 mA static + 43.35 mA 2&times; draw)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>B. Digital Controller Falsification &amp; Constraint-Obeying Firmware Discovery</h4>
+      <ul>
+        <li><strong>Ideal scalar drift (1,260 Hz, baseline <code>orig_21_29</code>, &kappa; = 291.888):</strong> Live tracking wins <strong>1,024 / 1,024 (100.00%)</strong> boards at 1&times; (median <strong>+28.59 dB</strong>) and 2&times; (median <strong>+37.33 dB</strong>), and <strong>4,041 / 4,096 (98.66%)</strong> pooled at 2&times; (<strong>77.78%</strong> pooled at 1&times;).</li>
+        <li><strong>Realistic &plusmn;25 ppm/K resistor drift (<code>r25</code>, 1,260 Hz):</strong> Live win rate collapses to <strong>55.96%</strong> (1&times;) and <strong>56.35%</strong> (2&times;), with median gain falling to <strong>+1.54 to +1.58 dB</strong> and losses up to <strong>49.61 dB</strong> (worst levels <strong>&minus;144.72</strong> / <strong>&minus;140.66 dBr</strong>).</li>
+        <li><strong>Fragility of <code>pair</code> calibration &amp; stress tests:</strong> Factory-matched <code>pair</code> calibration recovers <code>r25</code> to <strong>99.12%</strong> / <strong>99.61%</strong> at 1,260 Hz, but fails severely on wrong-plant scalar boards (<strong>0.59%</strong> / <strong>0.49%</strong> win rate; median loss <strong>&minus;43.32 dB</strong>; max pooled loss <strong>80.47 dB</strong> at 2&times;). TCR breakdown occurs near <strong>~2.5 ppm/K</strong>; the &plusmn;330-count observer guard (&plusmn;4,156.3 ppm) admits +325-count supply bias on <strong>100.0%</strong> of gates (<strong>+24.61 dB</strong> loss); exploratory offset correction failed moving-plant checks (+16.72 dB in-band, +3.82 dB stall, +16.00 dB wrong-plant pedestal).</li>
+        <li><strong>Park-mask discovery (<code>midk_21_31</code>):</strong> Exhaustive enumeration under formal RTL invariants found <strong>24 legal 1-row-swap park-mask families</strong> down to &kappa; = 4.934 (<code>mink_5_7</code>). Balanced mask <strong><code>midk_21_31</code></strong> (&kappa; = 22.896, S = 2<sup>42</sup>) fits untouched 38-bit RTL (<code>peak_u = 47.11%</code> of 2<sup>37</sup>, zero extra DSPs, BRAMs, or factory steps), improves the certified 2&times; blind-step floor from <strong>&minus;139.01 dBr</strong> (45 ppm) to <strong>&minus;162.93 dBr</strong> (699 ppm), and lifts 1,260 Hz <code>r25</code> live win rate to <strong>100.0%</strong> on the 64-board balanced benchmark.</li>
+        <li><strong>Retained negative trade-offs:</strong> <code>mink_5_7</code> backfires at 1&times; due to quantization noise; <code>midk_21_31</code> introduces an idle <code>&gt; 100 kHz</code> noise-floor penalty and an uncanceled thermal DC pedestal. Study is explicitly scoped <code>simulated_only: true</code> with zero fabricated EDA or bench results.</li>
+      </ul>
+    </article>
+
+    <article class="study-card" id="duet">
+      <div class="study-head">
+        <h3>4. Duet H01 — Verifiable Native Agent Harness</h3>
+        <span class="badge badge-pass">Executable Contract Verified</span>
+      </div>
+      <p class="question">
+        Can a small native x86-64 Linux harness route a passing research observation from initial capture through agents to a revised experiment with zero manual copying while proving byte-level non-interference?
+      </p>
+      <div class="metric-grid">
+        <div class="metric"><span class="val">29 / 29</span><span class="lbl">Broken builds caught by checker</span></div>
+        <div class="metric"><span class="val">100 / 100</span><span class="lbl">Altered worlds byte-identical</span></div>
+        <div class="metric"><span class="val">64 / 64</span><span class="lbl">35-byte typed record accuracy</span></div>
+        <div class="metric"><span class="val">3 / 96</span><span class="lbl">Cross-model vector after rephrase</span></div>
+      </div>
+      <h4>Five Falsifiable Claims (C1–C5)</h4>
+      <ul>
+        <li><strong>C1 (Non-interference):</strong> Recipient bytes depend strictly on owner-approved material—sunk by a single differing byte across worlds differing only in unapproved content.</li>
+        <li><strong>C2 (Single-writer exclusivity):</strong> Two agents never both modify the same task—sunk by any accepted write from a superseded worker.</li>
+        <li><strong>C3 (Crash &amp; idempotency safety):</strong> After a crash at any point, no acknowledged record is lost and no external action silently repeats.</li>
+        <li><strong>C4 (Zero-copy workflow):</strong> End-to-end execution from initial note to revised experiment with zero manual paste, retyping, or file upload.</li>
+        <li><strong>C5 (Native justification):</strong> Native code must earn its place over Python + SQLite on safety, trusted code size, or latency—explicitly framed as a claim that may fail and be reported honestly.</li>
+      </ul>
+      <h4>Empirical Motivation &amp; Literature Gate</h4>
+      <ul>
+        <li><strong>Typed records vs. latent transfer:</strong> Prior controlled measurements showed a <strong>35-byte</strong> structured record preserved the correct decision in <strong>64 / 64</strong> cases vs. <strong>32 / 64</strong> when re-asking a model after retry; a learned cross-model vector succeeded in <strong>85 / 96</strong> cases initially but collapsed to <strong>3 / 96</strong> under rephrasing; exact same-checkpoint state resume matched <strong>36 / 36</strong> and <strong>32 / 32</strong> tokens (<strong>10.20 s</strong> vs. <strong>14.85 s</strong>; <strong>3.7–10.4 MB</strong> per snapshot).</li>
+        <li><strong>Pre-implementation risk check:</strong> Explicitly audits remaining novelty against prior literature (<code>L3M</code>, arXiv:2610.19591v1) before committing to native implementation.</li>
+      </ul>
+    </article>
+
+    <article class="study-card" id="audit">
+      <div class="study-head">
+        <h3>5. Formal Verification Toolchain Audit (<code>Rattle</code> / <code>AnTT</code>)</h3>
+        <span class="badge badge-warn">Verdict: Retain SPARK for Trusted Code</span>
+      </div>
+      <p class="question">
+        Is an emerging AI-audited verified compiler and proof-checker toolchain (<code>Rattle</code> and its proof checker <code>AnTT</code>) mature enough to serve as a trusted verification base?
+      </p>
+      <ul>
+        <li><strong>Headline verdict:</strong> Serious, candidly documented work—<strong>not ready for trusted production code</strong>. Verified guarantees cover MIR-to-executable lowering, while the source-to-MIR front end and newly written proof-checker kernels remain unproved or lightly reviewed.</li>
+        <li><strong>Reproduced soundness faults (empty cache):</strong> Built and ran <code>AnTT</code> locally; reproduced open fault <strong><code>E302</code></strong> (silently accepts a proof of <code>False</code> from a true axiom with zero warnings) and <strong><code>E269</code></strong> (reproduces with a warning). <code>E280</code>'s published example did not reproduce.</li>
+        <li><strong>Automated citation &amp; inventory audit:</strong> Programmatically checked <strong>58</strong> cited source lines and recounted published line counts, open soundness faults (8 listed + <code>C46</code> route), and permitted system calls.</li>
+        <li><strong>Scope transparency:</strong> The full compiler (requiring 32 GiB RAM) was not built locally; front-end miscompilation notes and benchmark numbers remain explicitly marked as unverified vendor claims, and independent external replay is requested.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="principles">
+    <h2>Methodological Standards</h2>
+    <div class="study-card">
+      <ul>
+        <li><strong>Provenance &amp; Honesty:</strong> Every reported metric is traced directly to verified calculations or executed reproductions; unavailable tools or unrun benchmarks are stated explicitly rather than extrapolated.</li>
+        <li><strong>Separation of Simulation &amp; Hardware:</strong> Physical feasibility limits (Johnson thermal noise, op-amp ceilings, datasheet thresholds) are checked first so unbuildable specs are stopped before hardware spend.</li>
+        <li><strong>Public Redaction Discipline:</strong> This page is a self-contained scientific summary intentionally stripped of private infrastructure, operational metadata, and internal identifiers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Rozenregen</strong> · Public Research Showcase</span>
+    <span>Self-contained static document · Zero trackers · Zero external requests</span>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll("[data-set-theme]");
+  function apply(theme) {
+    if (theme === "paper") {
+      root.removeAttribute("data-theme");
+    } else {
+      root.setAttribute("data-theme", theme);
+    }
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-theme") === theme));
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var t = btn.getAttribute("data-set-theme");
+      apply(t);
+      try { localStorage.setItem("rozenregen-theme", t); } catch (e) {}
+    });
+  });
+  try {
+    var saved = localStorage.getItem("rozenregen-theme");
+    if (saved === "paper" || saved === "night" || saved === "rose") {
+      apply(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      apply("night");
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
