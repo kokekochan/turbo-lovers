@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rozenregen — Research Overview</title>
-<meta name="description" content="Falsification-first computational, mixed-signal hardware, and formal verification research under the Rozenregen program.">
+<title>Rozenregen — Research &amp; Systems Portfolio</title>
+<meta name="description" content="Rozenregen: Verified native x86-64 execution (Stella), revolutive state handoff (Sol), assembly request routing (Fiamme), Lean 4 evolutionary search (BetaEvolve), native systems (ArF-27a, yylva_, Peacepipe), and falsification-first empirical benchmarks.">
 <meta name="theme-color" content="#741022">
 <link rel="icon" href="data:,">
 <style>
@@ -76,7 +76,8 @@
     --accent-soft: #EFEFEF !important;
     --border: #999999 !important;
   }
-  .theme-bar { display: none !important; }
+  .theme-bar, .filter-bar { display: none !important; }
+  details { open: true; }
 }
 * { box-sizing: border-box; }
 html {
@@ -90,8 +91,8 @@ html {
 }
 body { margin: 0; padding: 0; }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
-code, .mono { font-family: var(--mono); font-size: 0.9em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
 code {
   background: var(--surface-alt);
   padding: 0.1em 0.35em;
@@ -100,15 +101,15 @@ code {
 }
 
 .wrap {
-  max-width: 960px;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 28px 20px 72px;
+  padding: 28px 20px 80px;
 }
 
 header.hero {
   border-bottom: 2px solid var(--accent);
   padding-bottom: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
 }
 .top-row {
   display: flex;
@@ -120,223 +121,349 @@ header.hero {
 }
 .eyebrow {
   font-family: var(--mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
 }
 .theme-bar {
   display: inline-flex;
   gap: 6px;
-}
-.theme-btn {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  padding: 4px 10px;
-  border-radius: 999px;
+  background: var(--surface-alt);
   border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--fg);
+  border-radius: 999px;
+  padding: 3px;
+}
+.theme-bar button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
   cursor: pointer;
 }
-.theme-btn[aria-pressed="true"] {
+.theme-bar button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--bg);
-  border-color: var(--accent);
 }
+
 h1 {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.5vw, 2.85rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 4.4vw, 2.95rem);
+  line-height: 1.12;
   margin: 0 0 12px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
-.subtitle {
-  font-size: 1.08rem;
+.lead {
+  font-size: 1.07rem;
   color: var(--muted);
   max-width: 74ch;
   margin: 0 0 18px;
 }
-nav.toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-nav.toc a {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  text-decoration: none;
-  padding: 5px 11px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--fg);
-}
-nav.toc a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
 
-.principles-strip {
+.stat-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 14px;
-  margin: 24px 0 36px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 22px 0 6px;
 }
-.pillar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  padding: 14px 16px;
-}
-.pillar h3 {
-  margin: 0 0 6px;
-  font-size: 0.96rem;
-  font-family: var(--mono);
-  color: var(--accent);
-}
-.pillar p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--muted);
-}
-
-section {
-  margin-bottom: 44px;
-}
-section h2 {
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  margin: 0 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-.study-card {
+.stat-box {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 22px 24px;
-  margin-bottom: 24px;
+  padding: 13px 15px;
 }
-.study-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.study-head h3 {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  margin: 0;
-}
-.badge {
-  display: inline-block;
+.stat-val {
   font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
-.badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
-.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
-.badge-info { background: var(--info-bg); color: var(--info-fg); }
-
-.question {
-  font-style: italic;
-  color: var(--muted);
-  margin: 0 0 14px;
-  padding-left: 12px;
-  border-left: 2px solid var(--border);
-}
-.study-card h4 {
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 1.32rem;
+  font-weight: 800;
   color: var(--accent);
-  margin: 18px 0 8px;
+  line-height: 1.2;
 }
-.study-card ul {
-  margin: 6px 0 12px;
-  padding-left: 20px;
-}
-.study-card li {
-  margin-bottom: 6px;
-}
-
-.metric-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 10px;
-  margin: 14px 0 16px;
-}
-.metric {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 11px 13px;
-}
-.metric .val {
-  font-family: var(--mono);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--fg);
-  display: block;
-}
-.metric .lbl {
+.stat-lbl {
   font-size: 0.8rem;
   color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.35;
 }
 
-.table-wrap {
-  overflow-x: auto;
-  margin: 12px 0 16px;
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 20px 0 8px;
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-}
-th, td {
-  text-align: left;
-  padding: 9px 11px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-th {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: var(--surface-alt);
-  color: var(--fg);
-}
-td.num, th.num {
-  text-align: right;
-  font-family: var(--mono);
-  white-space: nowrap;
-}
-
-.callout {
-  background: var(--accent-soft);
+.principle {
+  background: var(--surface);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   border-radius: 8px;
   padding: 12px 15px;
-  margin: 14px 0;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+}
+.principle strong { display: block; margin-bottom: 3px; }
+
+.arch-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 24px 0 28px;
+}
+.arch-panel h2 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+}
+.arch-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+nav.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 12px;
+}
+nav.toc a {
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 20px;
+}
+.filter-label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.filter-bar button {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filter-bar button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.section-heading {
+  font-family: var(--serif);
+  font-size: 1.48rem;
+  margin: 34px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-heading span.sub {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.overview-table-wrap, .table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+th, td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.b-pass { background: var(--pass-bg); color: var(--pass-fg); }
+.b-fail { background: var(--fail-bg); color: var(--fail-fg); }
+.b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.b-info { background: var(--info-bg); color: var(--info-fg); }
+
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+section.card.flagship {
+  border-top: 3px solid var(--accent);
+}
+section.card.hidden, .section-heading.hidden { display: none; }
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.card-kicker {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  margin: 2px 0 4px;
+  line-height: 1.22;
+}
+.card-tagline {
+  font-size: 0.96rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.card h4 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 18px 0 8px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.kpi strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.06rem;
+  color: var(--fg);
+}
+.kpi span {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+ul.clean { margin: 8px 0 12px; padding-left: 20px; }
+ul.clean li { margin-bottom: 6px; }
+
+.callout {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.91rem;
+  margin: 12px 0;
+}
+
+details.more {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  padding: 8px 14px;
+}
+details.more summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent);
+  list-style: none;
+}
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "▸ "; }
+details.more[open] summary::before { content: "▾ "; }
+details.more .more-body {
+  margin-top: 10px;
+  font-size: 0.91rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
 }
 
 footer {
-  border-top: 1px solid var(--border);
+  margin-top: 44px;
   padding-top: 18px;
+  border-top: 1px solid var(--border);
   font-size: 0.85rem;
   color: var(--muted);
   display: flex;
@@ -348,291 +475,586 @@ footer {
 </head>
 <body>
 <div class="wrap">
-
   <header class="hero">
     <div class="top-row">
-      <span class="eyebrow">Rozenregen Research Program · Public Overview</span>
+      <div class="eyebrow">Rozenregen · Systems, Formal Verification &amp; Hardware Research</div>
       <div class="theme-bar" role="group" aria-label="Color theme">
-        <button class="theme-btn" type="button" data-set-theme="paper" aria-pressed="true">Paper</button>
-        <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
-        <button class="theme-btn" type="button" data-set-theme="rose" aria-pressed="false">Himbeergeist</button>
+        <button type="button" data-set-theme="paper" aria-pressed="true">Paper</button>
+        <button type="button" data-set-theme="night" aria-pressed="false">Night</button>
+        <button type="button" data-set-theme="rose" aria-pressed="false">Himbeergeist</button>
       </div>
     </div>
     <h1>Rozenregen</h1>
-    <p class="subtitle">
-      Falsification-first research across verifiable computational reuse, compact memory handoffs,
-      mixed-signal analog &amp; digital hardware bounds, verifiable native agent harnesses, and
-      formal proof-checker soundness.
+    <p class="lead">
+      A falsification-first research and systems program spanning <strong>zero-trust solver-free x86-64 verification (Stella)</strong>,
+      <strong>revolutive cross-build state handoff (Sol)</strong>, <strong>hand-written x86-64 assembly request routing (Fiamme)</strong>,
+      <strong>Lean 4 reciprocal evolutionary proof search (BetaEvolve)</strong>, <strong>native assembly and Rust/C++ systems (ArF-27a, yylva_, Peacepipe)</strong>,
+      and <strong>mixed-signal hardware &amp; verification audits</strong>.
     </p>
-    <nav class="toc" aria-label="Sections">
-      <a href="#portfolio">Portfolio</a>
-      <a href="#arf02">1. ARF 02</a>
-      <a href="#eden">2. Eden E01</a>
-      <a href="#dac">3. DAC-D01</a>
-      <a href="#duet">4. Duet H01</a>
-      <a href="#audit">5. Proof-Checker Audit</a>
-      <a href="#principles">Methodology</a>
+
+    <div class="stat-strip" aria-label="Headline verified metrics">
+      <div class="stat-box">
+        <div class="stat-val">0 / 7.30M</div>
+        <div class="stat-lbl">Real-silicon x86-64 mismatches in hardened Stella (72/72 Z3 QF_BV UNSAT)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">19.25M</div>
+        <div class="stat-lbl">Verified native calls/mode in Sol × Stella across 13.33M live build switches</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">139 ns</div>
+        <div class="stat-lbl">Fiamme x86-64 assembly plan resolution (10.1 KiB freestanding core)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">5,056×</div>
+        <div class="stat-lbl">Faster compilation via untrusted 309-SLOC CapSSA IR (94% Stella admission)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">47 KiB</div>
+        <div class="stat-lbl">ArF-27a pure x86-64 desktop daemon (27×+ less RSS, 0.0% idle CPU)</div>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <strong>Tiny Solver-Free Trust Bases</strong>
+        Untrusted compilers, neural models, and searches sit strictly outside the TCB; safety is checked on sealed native bytes before execution.
+      </div>
+      <div class="principle">
+        <strong>Verified State Across Transitions</strong>
+        When code evolves mid-flight, behavioral handoff inference and Lean 4 proofs ensure internal state never silently corrupts side effects.
+      </div>
+      <div class="principle">
+        <strong>Falsification Before Celebration</strong>
+        Hard STOP verdicts, Pareto stopping limits, adversarial controls, and soundness reproductions are preserved verbatim alongside breakthroughs.
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="Jump to project">
+      <a href="#stella">Stella</a>
+      <a href="#sol-stella">Sol &amp; Sol × Stella</a>
+      <a href="#fiamme">Fiamme</a>
+      <a href="#betaevolve">BetaEvolve</a>
+      <a href="#arf27a">ArF-27a</a>
+      <a href="#companions">yylva_ &amp; Peacepipe</a>
+      <a href="#dac-d01">DAC-D01</a>
+      <a href="#handoff-audits">Handoff &amp; Audits</a>
     </nav>
   </header>
 
-  <div class="principles-strip">
-    <div class="pillar">
-      <h3>Pre-Registered Gates</h3>
-      <p>Every study states hard quantitative pass/fail criteria upfront—conservation laws, Johnson noise ceilings, datasheet limits, or non-interference invariants.</p>
-    </div>
-    <div class="pillar">
-      <h3>Negative Results Retained</h3>
-      <p>Failed analog builds, fragile calibrations, and quantization penalties are preserved verbatim alongside positive firmware and algorithmic discoveries.</p>
-    </div>
-    <div class="pillar">
-      <h3>Verified Boundaries</h3>
-      <p>Simulated bounds are explicitly separated from hardware bench measurements and cross-checked across independent implementations.</p>
-    </div>
+  <section class="arch-panel" aria-label="Rozenregen integrated architecture">
+    <h2>How the Stack Fits Together</h2>
+    <p class="arch-sub">
+      Each project anchors a distinct layer of the same research thesis: replace opaque, bloated runtimes with small, formally audited native components whose transitions and boundaries are mechanically tested.
+    </p>
+    <svg class="arch-svg" viewBox="0 0 920 292" role="img" aria-label="Rozenregen layered systems architecture diagram connecting BetaEvolve, Sol, Stella, Fiamme, ArF-27a, yylva_, Peacepipe, and empirical audits">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 2 L 8 5 L 1 8 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <style>
+        .box { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1.4; rx: 10; }
+        .box-hi { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; rx: 10; }
+        .ttl { font-family: Georgia, serif; font-size: 14.5px; font-weight: 700; fill: var(--fg); }
+        .sub { font-family: ui-monospace, monospace; font-size: 10.5px; fill: var(--muted); }
+        .band { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; fill: var(--accent); text-transform: uppercase; }
+        .ln { stroke: var(--accent); stroke-width: 1.5; fill: none; color: var(--accent); }
+      </style>
+
+      <!-- Layer 1: Formal Search & Revolutive Execution -->
+      <text x="14" y="18" class="band">1 · Formal Search &amp; Revolutive Core</text>
+      <rect x="14" y="28" width="278" height="66" class="box-hi"/>
+      <text x="28" y="51" class="ttl">BetaEvolve (Lean 4)</text>
+      <text x="28" y="68" class="sub">Reciprocal twin proof &amp; rule critique</text>
+      <text x="28" y="83" class="sub">6k→8k ceiling · n(n+1) bound · 23/45 proofs</text>
+
+      <rect x="320" y="28" width="280" height="66" class="box-hi"/>
+      <text x="334" y="51" class="ttl">Sol / Soleil (Revolutive Engine)</text>
+      <text x="334" y="68" class="sub">Lowering search + behavioral state handoff</text>
+      <text x="334" y="83" class="sub">18.89% savings · Switch &amp; Optimal Lean proofs</text>
+
+      <rect x="628" y="28" width="278" height="66" class="box-hi"/>
+      <text x="642" y="51" class="ttl">Stella (Zero-Trust x86-64 Verifier)</text>
+      <text x="642" y="68" class="sub">1,692–2,357 SLOC · Seal-Before-Verify memfd</text>
+      <text x="642" y="83" class="sub">94% CapSSA · 126.9 µs · 0/7.30M CPU drift</text>
+
+      <path d="M 292 61 L 318 61" class="ln" marker-end="url(#arr)"/>
+      <path d="M 600 61 L 626 61" class="ln" marker-end="url(#arr)"/>
+
+      <!-- Layer 2: Deterministic Interfaces & Native Systems -->
+      <text x="14" y="122" class="band">2 · Native x86-64 Assembly, Rust &amp; C++ Systems</text>
+      <rect x="14" y="132" width="278" height="66" class="box"/>
+      <text x="28" y="155" class="ttl">Fiamme (x86-64 Request Router)</text>
+      <text x="28" y="172" class="sub">10.1 KiB freestanding core · 139 ns plans</text>
+      <text x="28" y="187" class="sub">97.77% strict WikiSQL · Stella Lua contracts</text>
+
+      <rect x="320" y="132" width="280" height="66" class="box"/>
+      <text x="334" y="155" class="ttl">ArF-27a (Wayland Desktop Suite)</text>
+      <text x="334" y="172" class="sub">47 KiB pure x86-64 daemon · 0 Python files</text>
+      <text x="334" y="187" class="sub">2.75 MiB RSS · 0.0% idle · ABI-checked</text>
+
+      <rect x="628" y="132" width="278" height="66" class="box"/>
+      <text x="642" y="155" class="ttl">yylva_ (Rust) &amp; Peacepipe (C++)</text>
+      <text x="642" y="172" class="sub">Diff-review agent daemon (54.6 MiB peak)</text>
+      <text x="642" y="187" class="sub">Real-time PipeWire 10-band EQ &amp; DSP graph</text>
+
+      <!-- Connecting flows between layers -->
+      <path d="M 710 94 L 710 110 L 153 110 L 153 130" class="ln" marker-end="url(#arr)"/>
+      <path d="M 292 165 L 318 165" class="ln" marker-end="url(#arr)"/>
+      <path d="M 628 165 L 602 165" class="ln" marker-end="url(#arr)"/>
+
+      <!-- Layer 3: Falsification & Hardware Audits -->
+      <text x="14" y="224" class="band">3 · Falsification-First Empirical Studies &amp; Hardware Benchmarks</text>
+      <rect x="14" y="234" width="288" height="48" class="box"/>
+      <text x="28" y="254" class="ttl" style="font-size:13px">DAC-D01 Mixed-Signal Control</text>
+      <text x="28" y="271" class="sub">4,096 boards · STOP analog · midk_21_31 mask</text>
+
+      <rect x="316" y="234" width="288" height="48" class="box"/>
+      <text x="330" y="254" class="ttl" style="font-size:13px">Duet H01 &amp; Eden E01 Contracts</text>
+      <text x="330" y="271" class="sub">29/29 broken caught · 100-world non-interf.</text>
+
+      <rect x="618" y="234" width="288" height="48" class="box"/>
+      <text x="632" y="254" class="ttl" style="font-size:13px">AnTT Soundness &amp; ARF 02 Ledger</text>
+      <text x="632" y="271" class="sub">E302 False proof · 11/11 voucher checks</text>
+    </svg>
+  </section>
+
+  <div class="filter-bar" role="group" aria-label="Filter portfolio sections">
+    <span class="filter-label">View:</span>
+    <button type="button" data-filter="all" aria-pressed="true">All (10)</button>
+    <button type="button" data-filter="flagship" aria-pressed="false">Flagship Core (5)</button>
+    <button type="button" data-filter="systems" aria-pressed="false">Native Systems (2)</button>
+    <button type="button" data-filter="studies" aria-pressed="false">Empirical Studies (3)</button>
   </div>
 
-  <section id="portfolio">
-    <h2>Research Portfolio at a Glance</h2>
+  <!-- ===================== PART I: FLAGSHIP CORE ===================== -->
+  <h2 class="section-heading" data-group="flagship">
+    Part I — Flagship Core Research Systems
+    <span class="sub">Verified Native Execution · Revolutive Systems · x86-64 Assembly · Lean 4</span>
+  </h2>
+
+  <!-- 1. STELLA -->
+  <section id="stella" class="card flagship" data-cat="flagship">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Flagship 01 · Verified Native Execution</div>
+        <h3>Stella — Zero-Trust, Solver-Free x86-64 Verifier &amp; Sealed Runtime</h3>
+      </div>
+      <span class="badge b-pass">0 P0 False Accepts · Audited</span>
+    </div>
+    <p class="card-tagline">
+      Admits or rejects untrusted x86-64 machine code on raw kernel-sealed bytes before execution—decoupling memory safety, control-flow integrity, capability confinement, and termination from compiler or LLM correctness without any SMT solver in the runtime TCB.
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong>94 / 100</strong><span>Admission via untrusted 309-SLOC CapSSA IR (+76 pp vs. gcc -O2)</span></div>
+      <div class="kpi"><strong>126.9 µs</strong><span>Median compile latency (5,056× faster than gcc -O2)</span></div>
+      <div class="kpi"><strong>1.048×</strong><span>Median native execution time vs. gcc -O2 (704/704 prop-exact)</span></div>
+      <div class="kpi"><strong>1,692 / 2,357</strong><span>Audited C11 TCB SLOC (D_RQ4 / D_min, 0 runtime SMT)</span></div>
+      <div class="kpi"><strong>0 / 7,298,749</strong><span>Real-silicon x86-64 mismatches across 29 opcode classes</span></div>
+    </div>
+
+    <h4>Compiler–Verifier Co-Design Shootout (100 Stratified Tasks · 1,000 Sealed Runs)</h4>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Track</th>
-            <th>Core Question</th>
-            <th>Verified Status</th>
+            <th>Untrusted Pipeline</th>
+            <th>Verifier</th>
+            <th class="num">Admitted</th>
+            <th class="num">20/20 Exact</th>
+            <th class="num">Compile Med. (µs)</th>
+            <th class="num">Verify Med. (ms)</th>
+            <th class="num">Native vs. gcc -O2</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>1. ARF 02</strong><br><span class="mono">Rechengutscheine</span></td>
-            <td>How much model inference—and total end-to-end cost—can structured reuse eliminate after paying for verification?</td>
-            <td><span class="badge badge-pass">11/11 Ledger Checks Pass</span><br>Full replay queued for fine-resolution timing</td>
-          </tr>
-          <tr>
-            <td><strong>2. Eden E01</strong><br><span class="mono">Handoff Preservation</span></td>
-            <td>Can an evolved deterministic rule select 4 compact records (32 B total) that maximize exact task recovery before the next request is known?</td>
-            <td><span class="badge badge-info">Protocol &amp; Evaluator Specified</span><br>Synthetic controls defined; hosted evolution queued</td>
-          </tr>
-          <tr>
-            <td><strong>3. DAC-D01</strong><br><span class="mono">Thermal Tracking</span></td>
-            <td>Can a digital thermal-tracking controller meet 4 V RMS / 132 dBA DR / 122 dBA SINAD targets under &plusmn;25 ppm/K resistor drift?</td>
-            <td><span class="badge badge-fail">Physical Build: STOP (5 Gates)</span><br><span class="badge badge-pass">midk_21_31 Mask Discovered</span><br>4,096 boards · 832.36B slots simulated</td>
-          </tr>
-          <tr>
-            <td><strong>4. Duet H01</strong><br><span class="mono">Native Agent Harness</span></td>
-            <td>Can a compact native x86-64 harness move notes to revised experiments with zero manual copying and byte-level non-interference?</td>
-            <td><span class="badge badge-pass">Contract Verified (29/29 · 100 Worlds)</span><br>Native implementation &amp; literature gate queued</td>
-          </tr>
-          <tr>
-            <td><strong>5. Proof-Checker Audit</strong><br><span class="mono">Rattle / AnTT</span></td>
-            <td>Is an emerging AI-audited compiler and proof-checker toolchain ready to serve as a trusted verification base?</td>
-            <td><span class="badge badge-warn">Not Ready — Retain SPARK</span><br>Reproduced silent false proof (<code>E302</code>) &amp; <code>E269</code></td>
-          </tr>
+          <tr><td>Unconstrained <code>gcc -O2</code></td><td><code>D_min</code> / <code>D_RQ4</code></td><td class="num">18 / 16</td><td class="num">18 / 16</td><td class="num">641,513.20</td><td class="num">0.361 / 0.037</td><td class="num">1.014× / 1.022×</td></tr>
+          <tr><td>Direct ASM (RQ4-guided)</td><td><code>D_min</code> / <code>D_RQ4</code></td><td class="num"><strong>94</strong> / 83</td><td class="num">94 / 83</td><td class="num">520,000.00</td><td class="num">4.788 / 0.218</td><td class="num">1.016× / 1.022×</td></tr>
+          <tr><td>Restricted HolyC (483 SLOC)</td><td><code>D_min</code> / <code>D_RQ4</code></td><td class="num"><strong>90</strong> / 75</td><td class="num">90 / 75</td><td class="num">314.50</td><td class="num">3.939 / 0.197</td><td class="num">1.071× / 1.033×</td></tr>
+          <tr><td><strong>Capability SSA IR (309 SLOC)</strong></td><td><code>D_min</code> / <code>D_RQ4</code></td><td class="num"><strong>94</strong> / 79</td><td class="num">94 / 79</td><td class="num"><strong>126.88</strong></td><td class="num">3.836 / <strong>0.194</strong></td><td class="num"><strong>1.048×</strong> / 1.054×</td></tr>
         </tbody>
       </table>
     </div>
+
+    <ul class="clean">
+      <li><strong>Interactive sub-millisecond verified compilation:</strong> Single-pass Restricted HolyC and CapSSA IR reach <strong>0.32–0.51 ms</strong> end-to-end compile + verify latency under hardened <code>D_RQ4</code>, bringing interactive compilation into a zero-trust sealed runtime.</li>
+      <li><strong>The Zones expressiveness cliff:</strong> Across 6 ablated verifier binaries, removing relational Zones saves just <strong>112 SLOC</strong> (1,690 → 1,578 SLOC) but collapses 100-task admission from <strong>83% → 18% (−65 pp)</strong>. Hardened <code>D_RQ4</code> verifies <strong>34.4× faster</strong> (0.316 ms mean) than full <code>D_min</code> (10.869 ms).</li>
+      <li><strong>CEGIS overfitting eliminated:</strong> Across 40 diagnostic bug cases (8 classes), concrete Z3 counterexample witnesses induced <strong>100%</strong> semantic overfitting on the susceptible subset (35/40 held-out 50-property exact); symbolic invariant hints reached <strong>40/40</strong> held-out exact with <strong>0%</strong> overfitting.</li>
+    </ul>
+
+    <details class="more">
+      <summary>Triple-Seam TCB Hardening Audit &amp; Explicit Boundaries</summary>
+      <div class="more-body">
+        <ul class="clean">
+          <li><strong>Seam 1 (Compiled C11 vs. Z3 <code>QF_BV</code>):</strong> Direct equivalence auditing caught and patched <strong>7 P0 soundness bug classes</strong> (<code>S1-1</code>..<code>S1-7</code>: 32-bit <code>ANDI</code> upper-32 clearing, 32-bit pointer-tag forgery, stride invalidation, 2-register <code>TEST+JZ</code> false dead-branch collapse, and indexed stack ceiling bounds), raising compliance from <strong>54/72 (75.0%) → 72/72 UNSAT (100.0%)</strong>.</li>
+          <li><strong>Seam 2 (Real-Silicon Fuzzing):</strong> <strong>7,298,749</strong> physical CPU executions (251,681/class × 29 opcode classes) caught 8,662 baseline <code>PROD</code> and 8,016 baseline <code>RQ4</code> mismatches; both hardened modes reached <strong>0 mismatches in 3.59 s</strong>.</li>
+          <li><strong>Seam 3 (Text-vs-Bytes &amp; Seal-Before-Verify):</strong> Retired text-level GAS parsing after exposing <strong>6 critical bypasses</strong> (<code>.byte</code> syscall smuggling, forged comments, cross-block <code>%rax</code>, <code>%ah</code> aliasing, unaligned <code>movdqa</code>, <code>movsbw</code> upper bits). Kernel <code>memfd</code> <code>0x0F</code> sealing before decode blocked all 4 post-seal <code>W^X</code> TOCTOU mutation vectors (<code>EPERM</code>) across <strong>35/35</strong> red-team tests with clean UBSan.</li>
+          <li><strong>Audit boundary:</strong> Byte decoder (560 SLOC), sealed runtime (604 SLOC), and fixpoint/termination engine are verified by red-team testing and UBSan rather than mechanized SMT/Coq proofs.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
-  <section id="studies">
-    <h2>Active Research Tracks</h2>
-
-    <article class="study-card" id="arf02">
-      <div class="study-head">
-        <h3>1. ARF 02 — <em>Rechengutscheine</em> (Computational Vouchers)</h3>
-        <span class="badge badge-pass">11/11 Ledger Invariants Verified</span>
+  <!-- 2. SOL & SOL x STELLA -->
+  <section id="sol-stella" class="card flagship" data-cat="flagship">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Flagship 02 · Revolutive Execution &amp; Verified Handoff</div>
+        <h3>Sol (Soleil) &amp; Sol × Stella — Cross-Build Native State Handoff</h3>
       </div>
-      <p class="question">
-        Given a fixed sequence of jobs that must all produce correct outputs, how much model inference can structured reuse eliminate, how much total cost is saved after paying for every check, and can an adaptive feedback loop beat the best fixed reuse policy?
-      </p>
-      <h4>Core Accounting Distinction</h4>
-      <div class="callout">
-        <strong>Net inference savings</strong> (<code>1 &minus; I / B</code>) measure only the reduction in total model work—explicitly charging extra model calls for lookup, verification, repair, learning, and maintenance against baseline <code>B</code>.
-        <strong>Total cost savings</strong> (<code>1 &minus; C<sub>1</sub> / C<sub>0</sub></code>) measure the net reduction in combined model and non-model costs in a common unit. Positive net inference savings can therefore still produce lower—or negative—total cost savings whenever non-model verification overhead exceeds saved model cost.
-      </div>
-      <ul>
-        <li><strong>Verified checks:</strong> All <strong>11 / 11</strong> ledger integrity and accounting unit tests passed (duplicate-job rejection, unit consistency, unmatched-row detection, zero-reference handling, and sum invariants).</li>
-        <li><strong>Next milestone:</strong> Full empirical replay study once fine-resolution CPU timing instrumentation is in place so sub-10 ms per-arm intervals are measured without timer-quantization artifacts.</li>
-      </ul>
-    </article>
-
-    <article class="study-card" id="eden">
-      <div class="study-head">
-        <h3>2. Eden E01 — Blind 32-Byte Handoff Preservation</h3>
-        <span class="badge badge-info">Blind Evaluator Specified</span>
-      </div>
-      <p class="question">
-        When a session ends with room for only four small decisions (32 bytes total, keys included), can an evolved deterministic priority function choose which four records survive the handoff better than simple fixed heuristics?
-      </p>
-      <ul>
-        <li><strong>Blind selection constraint:</strong> Candidate rules are compact JSON expressions over four handoff-time signals (<code>recent</code>, <code>reuse</code>, <code>local</code>, <code>same</code>) and small integer constants. Policies never inspect the next request, reference answers, record values, IDs, raw text, or clocks.</li>
-        <li><strong>Exact-recovery metric:</strong> A downstream request earns 1 point only when every required setting is recovered, averaged hierarchically across handoffs and independent project families (<code>combined_score</code>), tracking both rescued tasks and regressions against baseline.</li>
-        <li><strong>Anti-overfitting guard:</strong> Included synthetic control cases validate the evaluator only and are strictly excluded from being reported as research performance.</li>
-      </ul>
-    </article>
-
-    <article class="study-card" id="dac">
-      <div class="study-head">
-        <h3>3. DAC-D01 — Thermal Tracking &amp; Paired Analog Budget</h3>
-        <span class="badge badge-fail">Full Stereo Analog Build: STOP</span>
-      </div>
-      <p class="question">
-        Can a high-precision stereo DAC architecture with digital thermal tracking simultaneously achieve 4 V RMS output, 132 dBA dynamic range, and 122 dBA SINAD while maintaining robustness under realistic &plusmn;25 ppm/K resistor drift?
-      </p>
-
-      <div class="metric-grid">
-        <div class="metric"><span class="val">4,096</span><span class="lbl">Synthetic boards simulated</span></div>
-        <div class="metric"><span class="val">8,192</span><span class="lbl">Board-rate records</span></div>
-        <div class="metric"><span class="val">832.36B</span><span class="lbl">Measured controller slots</span></div>
-        <div class="metric"><span class="val">0.0002 dB</span><span class="lbl">MNA vs. SPICE agreement</span></div>
-      </div>
-
-      <h4>A. Physical Full Stereo Build — STOP (Five Simultaneous Gate Failures)</h4>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Physical / Datasheet Gate</th>
-              <th class="num">Measured / Bounded</th>
-              <th class="num">Target / Req.</th>
-              <th>Margin / Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Output amplitude (10 k&Omega;, 0.50 mod. depth)</td>
-              <td class="num">1.54831 V RMS</td>
-              <td class="num">4.0 V RMS</td>
-              <td><span class="badge badge-fail">&minus;8.244 dB</span> (1.34075 V RMS into 600 &Omega;)</td>
-            </tr>
-            <tr>
-              <td>Thermal dynamic-range ceiling (27 &deg;C)</td>
-              <td class="num">127.5204 dBA</td>
-              <td class="num">132 dBA</td>
-              <td><span class="badge badge-fail">&minus;4.49 dB</span> (127.509 tap-only; 127.503 w/ 3.75 &Omega; switch)</td>
-            </tr>
-            <tr>
-              <td>Small-signal op-amp floor vs. SINAD</td>
-              <td class="num">121.568 dBA</td>
-              <td class="num">122 dBA</td>
-              <td><span class="badge badge-fail">&minus;0.43 dB</span> (even at zero distortion &amp; zero jitter)</td>
-            </tr>
-            <tr>
-              <td>Logic interface (<code>SN74LVC2G74</code> at 5 V)</td>
-              <td class="num">V<sub>IH</sub> &ge; 3.5 V</td>
-              <td class="num">3.3 V FPGA I/O</td>
-              <td><span class="badge badge-fail">Incompatible</span> (single flip-flop mismatch)</td>
-            </tr>
-            <tr>
-              <td>Regulator stability (<code>TPS7A94</code> C<sub>NR/SS</sub>)</td>
-              <td class="num">&gt; 4.7595 &mu;F req.</td>
-              <td class="num">0.47 &mu;F spec.</td>
-              <td><span class="badge badge-fail">Unstable</span> (plus 49.96 mA static + 43.35 mA 2&times; draw)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h4>B. Digital Controller Falsification &amp; Constraint-Obeying Firmware Discovery</h4>
-      <ul>
-        <li><strong>Ideal scalar drift (1,260 Hz, baseline <code>orig_21_29</code>, &kappa; = 291.888):</strong> Live tracking wins <strong>1,024 / 1,024 (100.00%)</strong> boards at 1&times; (median <strong>+28.59 dB</strong>) and 2&times; (median <strong>+37.33 dB</strong>), and <strong>4,041 / 4,096 (98.66%)</strong> pooled at 2&times; (<strong>77.78%</strong> pooled at 1&times;).</li>
-        <li><strong>Realistic &plusmn;25 ppm/K resistor drift (<code>r25</code>, 1,260 Hz):</strong> Live win rate collapses to <strong>55.96%</strong> (1&times;) and <strong>56.35%</strong> (2&times;), with median gain falling to <strong>+1.54 to +1.58 dB</strong> and losses up to <strong>49.61 dB</strong> (worst levels <strong>&minus;144.72</strong> / <strong>&minus;140.66 dBr</strong>).</li>
-        <li><strong>Fragility of <code>pair</code> calibration &amp; stress tests:</strong> Factory-matched <code>pair</code> calibration recovers <code>r25</code> to <strong>99.12%</strong> / <strong>99.61%</strong> at 1,260 Hz, but fails severely on wrong-plant scalar boards (<strong>0.59%</strong> / <strong>0.49%</strong> win rate; median loss <strong>&minus;43.32 dB</strong>; max pooled loss <strong>80.47 dB</strong> at 2&times;). TCR breakdown occurs near <strong>~2.5 ppm/K</strong>; the &plusmn;330-count observer guard (&plusmn;4,156.3 ppm) admits +325-count supply bias on <strong>100.0%</strong> of gates (<strong>+24.61 dB</strong> loss); exploratory offset correction failed moving-plant checks (+16.72 dB in-band, +3.82 dB stall, +16.00 dB wrong-plant pedestal).</li>
-        <li><strong>Park-mask discovery (<code>midk_21_31</code>):</strong> Exhaustive enumeration under formal RTL invariants found <strong>24 legal 1-row-swap park-mask families</strong> down to &kappa; = 4.934 (<code>mink_5_7</code>). Balanced mask <strong><code>midk_21_31</code></strong> (&kappa; = 22.896, S = 2<sup>42</sup>) fits untouched 38-bit RTL (<code>peak_u = 47.11%</code> of 2<sup>37</sup>, zero extra DSPs, BRAMs, or factory steps), improves the certified 2&times; blind-step floor from <strong>&minus;139.01 dBr</strong> (45 ppm) to <strong>&minus;162.93 dBr</strong> (699 ppm), and lifts 1,260 Hz <code>r25</code> live win rate to <strong>100.0%</strong> on the 64-board balanced benchmark.</li>
-        <li><strong>Retained negative trade-offs:</strong> <code>mink_5_7</code> backfires at 1&times; due to quantization noise; <code>midk_21_31</code> introduces an idle <code>&gt; 100 kHz</code> noise-floor penalty and an uncanceled thermal DC pedestal. Study is explicitly scoped <code>simulated_only: true</code> with zero fabricated EDA or bench results.</li>
-      </ul>
-    </article>
-
-    <article class="study-card" id="duet">
-      <div class="study-head">
-        <h3>4. Duet H01 — Verifiable Native Agent Harness</h3>
-        <span class="badge badge-pass">Executable Contract Verified</span>
-      </div>
-      <p class="question">
-        Can a small native x86-64 Linux harness route a passing research observation from initial capture through agents to a revised experiment with zero manual copying while proving byte-level non-interference?
-      </p>
-      <div class="metric-grid">
-        <div class="metric"><span class="val">29 / 29</span><span class="lbl">Broken builds caught by checker</span></div>
-        <div class="metric"><span class="val">100 / 100</span><span class="lbl">Altered worlds byte-identical</span></div>
-        <div class="metric"><span class="val">64 / 64</span><span class="lbl">35-byte typed record accuracy</span></div>
-        <div class="metric"><span class="val">3 / 96</span><span class="lbl">Cross-model vector after rephrase</span></div>
-      </div>
-      <h4>Five Falsifiable Claims (C1–C5)</h4>
-      <ul>
-        <li><strong>C1 (Non-interference):</strong> Recipient bytes depend strictly on owner-approved material—sunk by a single differing byte across worlds differing only in unapproved content.</li>
-        <li><strong>C2 (Single-writer exclusivity):</strong> Two agents never both modify the same task—sunk by any accepted write from a superseded worker.</li>
-        <li><strong>C3 (Crash &amp; idempotency safety):</strong> After a crash at any point, no acknowledged record is lost and no external action silently repeats.</li>
-        <li><strong>C4 (Zero-copy workflow):</strong> End-to-end execution from initial note to revised experiment with zero manual paste, retyping, or file upload.</li>
-        <li><strong>C5 (Native justification):</strong> Native code must earn its place over Python + SQLite on safety, trusted code size, or latency—explicitly framed as a claim that may fail and be reported honestly.</li>
-      </ul>
-      <h4>Empirical Motivation &amp; Literature Gate</h4>
-      <ul>
-        <li><strong>Typed records vs. latent transfer:</strong> Prior controlled measurements showed a <strong>35-byte</strong> structured record preserved the correct decision in <strong>64 / 64</strong> cases vs. <strong>32 / 64</strong> when re-asking a model after retry; a learned cross-model vector succeeded in <strong>85 / 96</strong> cases initially but collapsed to <strong>3 / 96</strong> under rephrasing; exact same-checkpoint state resume matched <strong>36 / 36</strong> and <strong>32 / 32</strong> tokens (<strong>10.20 s</strong> vs. <strong>14.85 s</strong>; <strong>3.7–10.4 MB</strong> per snapshot).</li>
-        <li><strong>Pre-implementation risk check:</strong> Explicitly audits remaining novelty against prior literature (<code>L3M</code>, arXiv:2610.19591v1) before committing to native implementation.</li>
-      </ul>
-    </article>
-
-    <article class="study-card" id="audit">
-      <div class="study-head">
-        <h3>5. Formal Verification Toolchain Audit (<code>Rattle</code> / <code>AnTT</code>)</h3>
-        <span class="badge badge-warn">Verdict: Retain SPARK for Trusted Code</span>
-      </div>
-      <p class="question">
-        Is an emerging AI-audited verified compiler and proof-checker toolchain (<code>Rattle</code> and its proof checker <code>AnTT</code>) mature enough to serve as a trusted verification base?
-      </p>
-      <ul>
-        <li><strong>Headline verdict:</strong> Serious, candidly documented work—<strong>not ready for trusted production code</strong>. Verified guarantees cover MIR-to-executable lowering, while the source-to-MIR front end and newly written proof-checker kernels remain unproved or lightly reviewed.</li>
-        <li><strong>Reproduced soundness faults (empty cache):</strong> Built and ran <code>AnTT</code> locally; reproduced open fault <strong><code>E302</code></strong> (silently accepts a proof of <code>False</code> from a true axiom with zero warnings) and <strong><code>E269</code></strong> (reproduces with a warning). <code>E280</code>'s published example did not reproduce.</li>
-        <li><strong>Automated citation &amp; inventory audit:</strong> Programmatically checked <strong>58</strong> cited source lines and recounted published line counts, open soundness faults (8 listed + <code>C46</code> route), and permitted system calls.</li>
-        <li><strong>Scope transparency:</strong> The full compiler (requiring 32 GiB RAM) was not built locally; front-end miscompilation notes and benchmark numbers remain explicitly marked as unverified vendor claims, and independent external replay is requested.</li>
-      </ul>
-    </article>
-  </section>
-
-  <section id="principles">
-    <h2>Methodological Standards</h2>
-    <div class="study-card">
-      <ul>
-        <li><strong>Provenance &amp; Honesty:</strong> Every reported metric is traced directly to verified calculations or executed reproductions; unavailable tools or unrun benchmarks are stated explicitly rather than extrapolated.</li>
-        <li><strong>Separation of Simulation &amp; Hardware:</strong> Physical feasibility limits (Johnson thermal noise, op-amp ceilings, datasheet thresholds) are checked first so unbuildable specs are stopped before hardware spend.</li>
-        <li><strong>Public Redaction Discipline:</strong> This page is a self-contained scientific summary intentionally stripped of private infrastructure, operational metadata, and internal identifiers.</li>
-      </ul>
+      <span class="badge b-pass">Lean 4 Proved · 19.25M Native Calls</span>
     </div>
+    <p class="card-tagline">
+      <strong>Soleil (Sol)</strong> evolves how a program is lowered and executed while keeping its behavioral contract fixed. Paired with <strong>Stella</strong>, it solves live handoff between admitted native x86-64 builds that use incompatible internal state encodings—without sharing the encoding key.
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong>3,257,436</strong><span>Verified histories per mode matching uninterrupted Lua natively</span></div>
+      <div class="kpi"><strong>19,248,492</strong><span>Native calls/mode (13,325,880 live build switches through len 6)</span></div>
+      <div class="kpi"><strong>30 / 30</strong><span>Distinct build switches failed under raw transfer (fixed by Sol)</span></div>
+      <div class="kpi"><strong>18.89%</strong><span>Mean text-byte + IR-op reduction across 256 lowering policies</span></div>
+    </div>
+
+    <h4>Sol × Stella: Inferring State Conversion Without the Encoding Key</h4>
+    <p>
+      In a stateful mute controller suppressing duplicate mixer writes, Build A encodes "on" as <code>1</code> while Build B encodes "on" as <code>0</code>. Both pass Stella's <code>prod</code> and <code>RQ4</code> verifiers, yet copying raw state across a switch causes <strong>48 extra writes and 24 missing writes</strong> across 144 pairs (failing every one of the 30 distinct build switches). Sol tests all 27 mappings from <code>{off, on, reset}</code> to three storage codes:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Native Build</th>
+            <th class="num">Text Bytes</th>
+            <th>Stella <code>prod</code> + <code>RQ4</code></th>
+            <th class="num">Match Return</th>
+            <th class="num">+ Next State</th>
+            <th class="num">+ Ordered Writes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Valid builds A, C</td><td class="num">51 B</td><td>Both admitted</td><td class="num">27</td><td class="num">3</td><td class="num"><strong>1 (unique)</strong></td></tr>
+          <tr><td>Valid builds B, D, E, F</td><td class="num">54 B</td><td>Both admitted</td><td class="num">27</td><td class="num">3</td><td class="num"><strong>1 (unique)</strong></td></tr>
+          <tr><td><strong>Control <code>X</code> (always-write)</strong></td><td class="num">22 B</td><td>Both admitted (scalar contract)</td><td class="num">27</td><td class="num">3</td><td class="num"><strong>0 (rejected)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="clean">
+      <li><strong>Adversarial control caught:</strong> Build <code>X</code> passes Stella's scalar admission and agrees with Lua on every first call from reset, yet Sol rejects it because no state relabeling preserves duplicate-write suppression.</li>
+      <li><strong>Lean 4 formalization (<code>Handoff.lean</code>, <code>Switch.lean</code>, <code>Optimal.lean</code>):</strong> Proves unique transfer, composition, agreement on arbitrary finite switch schedules, and the impossibility of repairing <code>X</code> by state relabeling.</li>
+      <li><strong>Soleil lowering &amp; lineage:</strong> Across 256 Lua-lowering policies (<strong>9,960</strong> observations, 10 scripts), top policies cut code size from <strong>2,356 → 1,932 B</strong> and longest-path IR ops from <strong>96 → 77</strong> (18.89% mean saving vs. 8.15% for GCC <code>-Os</code> alone). Multi-build state lineage matched Lua across <strong>64,512 calls</strong> (<code>0x00 → 0xa5 → 0xb7</code>; raw transfer caused 384 extra + 384 missed writes), and a specialized clipping pair shrank from <strong>354 B → 125 B</strong> (C) → <strong>95 B</strong> (generated x86-64 assembly) matching <strong>50,874</strong> calls.</li>
+    </ul>
+
+    <details class="more">
+      <summary>Why BetaEvolve Stopped Seven Bytes Early (Lean 4 Pareto Boundary)</summary>
+      <div class="more-body">
+        In a continuation run, BetaEvolve reached <code>1,939 B / 77 ops</code> and tested <code>1,932 B / 77 ops</code>. Because saving 7 bytes is a <strong>0.361%</strong> reduction—just below its 1% single-metric publication rule—<code>Optimal.lean</code> proved that no policy had a qualifying successor from that state (4 cost pairs have no qualifying successor, yet only 2 are Pareto-optimal). Proof scope note: Lean proofs take the measured transition tables as inputs and do not certify the CPU, code generator, or general Lua equivalence.
+      </div>
+    </details>
   </section>
+
+  <!-- 3. FIAMME -->
+  <section id="fiamme" class="card flagship" data-cat="flagship">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Flagship 03 · Deterministic Native Request Routing</div>
+        <h3>Fiamme — State-Aware Request Router in Hand-Written x86-64 Assembly</h3>
+      </div>
+      <span class="badge b-pass">139 ns Plans · 97.77% Strict WikiSQL</span>
+    </div>
+    <p class="card-tagline">
+      Compiles natural-language operational requests and trusted application state into finite, typed, permission-checked execution plans in a <strong>10,121-byte freestanding x86-64 assembly object</strong>—zero libc, heap, I/O, or language model in the core—with optional native-masked LLM fallback and Stella-verified live Lua contracts.
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong>10,121 B</strong><span>Freestanding x86-64 core (incl. 7,980 B grammar of 4,309 patterns)</span></div>
+      <div class="kpi"><strong>139 ns</strong><span>Median packed plan resolution (12.07 µs incl. 7,281-row SQLite read)</span></div>
+      <div class="kpi"><strong>77.46% / 97.77%</strong><span>WikiSQL top-1 / strict-abstention exact match (15,878 test questions)</span></div>
+      <div class="kpi"><strong>81.7 → 6.0 MiB</strong><span>Packed RSS across 512 table indexes (all 24,299 decision pairs preserved)</span></div>
+      <div class="kpi"><strong>5.14 ms → 4.41 µs</strong><span>3.64M-row overdue-invoice count via transactional cumulative totals</span></div>
+    </div>
+
+    <h4>WikiSQL Transfer &amp; Selective Native-Masked Model Revision</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experiment &amp; Policy</th>
+            <th class="num">Evaluated</th>
+            <th class="num">Proposed / Calls</th>
+            <th class="num">Exact Match</th>
+            <th>Key Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>WikiSQL test — Plain control</td><td class="num">15,878</td><td class="num">15,878 (100%)</td><td class="num">55.56%</td><td>Baseline text-op scorer with headers/values</td></tr>
+          <tr><td>WikiSQL test — Compact role + learned field (66.1 KB)</td><td class="num">15,878</td><td class="num">15,878 (100%)</td><td class="num"><strong>77.46%</strong></td><td>+21.90 pp (95% table bootstrap: 21.06–22.73 pp)</td></tr>
+          <tr><td>WikiSQL test — Narrow abstention gate</td><td class="num">15,878</td><td class="num">4,887 (30.78%)</td><td class="num"><strong>97.77%</strong></td><td>4,778 exact, 109 wrong (proposals only; favors projections)</td></tr>
+          <tr><td>Dev — Local 1.5B LLM on all deferrals</td><td class="num">8,421</td><td class="num">4,154 (49.3%)</td><td class="num">75.49%</td><td><strong>Degraded</strong> native baseline (6,357 vs. 6,474)</td></tr>
+          <tr><td><strong>Dev — Native margin + 290 B slot-mask gate</strong></td><td class="num">8,421</td><td class="num"><strong>835 (9.92%)</strong></td><td class="num"><strong>77.95%</strong></td><td>Fixed 131, spoiled 41 (+1.07 pp; col-only: +77 on 5.74% calls)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="clean">
+      <li><strong>Deterministic permission &amp; calendar rigor:</strong> Passed <strong>6,048</strong> granted reads + <strong>6,048</strong> grant-removal denials, <strong>1,188</strong> clarifying scope dialogues + <strong>10,692</strong> follow-up reads, <strong>53,248</strong> static-vs-SQLite parity checks, and <strong>292,194</strong> Gregorian calendar boundary plans over a 400-year cycle.</li>
+      <li><strong>Verified live Lua contracts:</strong> Trusted Lua descriptors leave a <strong>24-byte</strong> pinned contract binding and close before any request begins; Fiamme's decision code is lifted into Stella-checked x86-64 so independent consumers can reload versions live without disturbing shared in-memory indexes (512 files shared 2 entries with separate per-consumer permission checks).</li>
+      <li><strong>Honest scope &amp; adversarial wording limits:</strong> Open-table outputs are explicitly non-authorizing previews; an exploratory 82.3 KB triple dictionary (355 B assembly lookup, 380,910 parity checks) plus raw-input check reached <strong>98.93%</strong> (924/934) on dev while withholding all 67,368 synthetic perturbation variants and symbolic-operator traps (<code>=</code>, <code>!=</code>, <code>&lt;&gt;</code>).</li>
+    </ul>
+  </section>
+
+  <!-- 4. BETAEVOLVE -->
+  <section id="betaevolve" class="card flagship" data-cat="flagship">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Flagship 04 · Formal Evolutionary Search</div>
+        <h3>BetaEvolve — Lean 4 Reciprocal Proof Search &amp; Rule Critique</h3>
+      </div>
+      <span class="badge b-pass">Mechanized Lean 4 · 23/45 Proofs Improved</span>
+    </div>
+    <p class="card-tagline">
+      Formalizes and tests twin evolutionary searches—a <strong>script twin</strong> (concise proof script) and a <strong>term twin</strong> (small elaborated term)—that critique each other's proofs and revise each other's search rules under a fixed Lean 4 kernel.
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong>6k → 7k → 8k</strong><span>Lean-proved exact joint-score ceiling (self → 1-way → mutual)</span></div>
+      <div class="kpi"><strong>n(n + 1)</strong><span>Sharp worst-case bound for unrestricted parallel twin walks</span></div>
+      <div class="kpi"><strong>(99/100)ᵏ</strong><span>Guaranteed cost-product contraction across k publication resets</span></div>
+      <div class="kpi"><strong>23 / 45</strong><span>Distinct Lean proofs improved over 8 passes of rule critique</span></div>
+    </div>
+
+    <ul class="clean">
+      <li><strong>Reciprocity formally separated (<code>Reciprocity.lean</code>):</strong> Proves over <em>every length of accepted history</em> that two twins trapped at individual optima stay at <strong>6,000</strong> under self-review, reach <strong>7,000</strong> with one-way advice, and hit the global optimum of <strong>8,000</strong> in one round with mutual rule critique.</li>
+      <li><strong>Cycle-free rule updates &amp; parallel schedule invariance (<code>RuleCritique.lean</code>, <code>Parallel.lean</code>, <code>Completeness.lean</code>):</strong> Proves accepted rule revisions and proof publications cannot cycle even across policy-score resets, and any order-preserving interleaving of two twin histories produces identical final states and learned relations.</li>
+      <li><strong>Why twins keep separate memories (<code>incompatible_memories</code>):</strong> Mechanically constructs a pair reaching identical costs with opposite learned target orders—proving that pooling their memories would introduce a cycle.</li>
+      <li><strong>Empirical corpus evaluation (45 Lean proofs):</strong> Proof-body critique exchange (1,397 trials/condition) improved <strong>14/45</strong> proofs (−3.10% proof nodes) vs. 12/45 isolated; adding rule critique lifted fixed-rule 12/45 → 15/45 single-pass → <strong>23/45</strong> distinct proofs over 8 passes.</li>
+    </ul>
+  </section>
+
+  <!-- 5. ARF-27A -->
+  <section id="arf27a" class="card flagship" data-cat="flagship">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Flagship 05 · Zero-Bloat Systems Engineering</div>
+        <h3>ArF-27a — Pure x86-64 Assembly Linux Wayland Desktop Suite</h3>
+      </div>
+      <span class="badge b-pass">47 KiB Assembly · 0 Python Files</span>
+    </div>
+    <p class="card-tagline">
+      Replaces 14 background Python/shell daemons and an 808 MiB desktop shell with one statically ABI-verified <strong>47 KiB stripped PIE ELF binary (<code>arbl-d</code>)</strong> in pure x86-64 GAS assembly paired with a lean standalone shell.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Measured Desktop Metric</th>
+            <th class="num">Prior Monolithic Baseline</th>
+            <th class="num">ArF-27a (<code>arbl-d</code> + lean shell)</th>
+            <th>Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Background helper daemons</td><td class="num">14</td><td class="num"><strong>1</strong></td><td><strong>14× fewer</strong></td></tr>
+          <tr><td>Combined daemon RSS</td><td class="num">74.6+ MiB (+71 MiB helpers)</td><td class="num"><strong>2.75 MiB</strong> (2,820 KiB)</td><td><strong>27×+ less RAM</strong></td></tr>
+          <tr><td>Desktop shell RSS</td><td class="num">807.7 MiB</td><td class="num"><strong>172.9 MiB</strong></td><td><strong>4.6× less RAM (−635 MiB)</strong></td></tr>
+          <tr><td>Unified daemon + theme + ASCII engine</td><td class="num">~2,500+ LOC Python/Bash</td><td class="num"><strong>47 KiB stripped PIE ELF</strong></td><td><strong>0 Python files; ~50 ms assemble</strong></td></tr>
+          <tr><td>Full theme switch (911 icons + configs)</td><td class="num">Multi-process shell pipeline</td><td class="num"><strong>180 ms (6–11 ms CPU)</strong></td><td>Pure x86-64 assembly</td></tr>
+          <tr><td>Idle CPU usage</td><td class="num">Periodic polling wakeups</td><td class="num"><strong>0.0%</strong> (<code>epoll_pwait</code>)</td><td>Fully event-driven</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="clean">
+      <li><strong>Build-time static ABI verification:</strong> Checked on every build for 0 frame clobbers and 0 SysV AMD64 call misalignments across <code>evdev</code> snapping, <code>inotify</code> zero-flicker wallpaper handoff, battery-mode switching, 125 Hz XWayland chrome bridge (<code>libX11</code>), Plan-9 drag-to-spawn geometry, and a real-time 6-plane fixed-point procedural ASCII desktop renderer.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== PART II: NATIVE COMPANION SYSTEMS ===================== -->
+  <h2 class="section-heading" data-group="systems">
+    Part II — Native Companion Systems
+    <span class="sub">Rust + Qt Agent Execution · C++17 + PipeWire Real-Time Audio DSP</span>
+  </h2>
+
+  <div class="two-col">
+    <section id="companions" class="card" data-cat="systems">
+      <div class="card-head">
+        <div>
+          <div class="card-kicker">Companion System 06 · Rust + Qt</div>
+          <h3>yylva_ — Agent Execution &amp; Diff-Review Workspace</h3>
+        </div>
+        <span class="badge b-pass">−51.8% Peak RSS</span>
+      </div>
+      <p class="card-tagline">
+        Persistent Rust daemon + CLI, terminal TUI, and Qt desktop suite built around inspecting actual diffs instead of scrolling chat logs: approval leaves the checkout untouched; <strong>Apply</strong> verifies the reviewed tree and <strong>Undo</strong> checks what was actually applied.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi"><strong>54.6 MiB</strong><span>Median peak RSS (down from 113.2 MiB)</span></div>
+        <div class="kpi"><strong>3.46 ms</strong><span>Read newest 200 of 10k msgs (p99: 4.38 ms)</span></div>
+        <div class="kpi"><strong>68 µs / 31 µs</strong><span>Health / event-delivery p50 latency</span></div>
+      </div>
+      <ul class="clean">
+        <li><strong>Clean trust separation:</strong> Versioned Protocol 10 JSON-RPC over authenticated loopback HTTP; typed operations, stable write IDs, SQLite state persistence, and crash-recovery failure matrix.</li>
+        <li><strong>Idle footprint:</strong> <strong>8.2 MiB</strong> (8,416 KiB) idle daemon RSS across 3-run Linux release benchmarks.</li>
+      </ul>
+    </section>
+
+    <section id="peacepipe" class="card" data-cat="systems">
+      <div class="card-head">
+        <div>
+          <div class="card-kicker">Companion System 07 · C++17 + PipeWire</div>
+          <h3>Peacepipe — Real-Time Audio DSP &amp; Equalizer</h3>
+        </div>
+        <span class="badge b-pass">ASan · UBSan · TSan · Soak</span>
+      </div>
+      <p class="card-tagline">
+        Native Linux 10-band parametric equalizer, DSP effects rack, PipeWire routing controller, and 24-bit WAV output monitor—keeping all file I/O, preset parsing, and state transitions strictly off the real-time audio callback.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi"><strong>pw_filter</strong><span>Native C++17 real-time DSP audio graph</span></div>
+        <div class="kpi"><strong>5 ms</strong><span>Graph-visible anti-clip limiter latency</span></div>
+        <div class="kpi"><strong>44.1–96 kHz</strong><span>Verified multi-rate &amp; 5-ch APO routing</span></div>
+      </div>
+      <ul class="clean">
+        <li><strong>Full DSP suite:</strong> Biquad EQ, dynamics/compressor, convolution IR (restored across restart), stereo width/downmix, STFT noise suppression, and Equalizer APO / AutoEq / Peace preset compatibility.</li>
+        <li><strong>Isolated signal-path verification:</strong> Tested in dedicated PipeWire/WirePlumber instances (+6 dB 1 kHz check, hotplug failover, restart recovery) alongside allocation benchmarks and memory-growth soak gates.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===================== PART III: EMPIRICAL STUDIES & AUDITS ===================== -->
+  <h2 class="section-heading" data-group="studies">
+    Part III — Reproducible Empirical Studies &amp; Formal Audits
+    <span class="sub">Hardware Modeling · Executable Handoff Contracts · Verifier &amp; Accounting Audits</span>
+  </h2>
+
+  <!-- 8. DAC-D01 -->
+  <section id="dac-d01" class="card" data-cat="studies">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Empirical Study 08 · Mixed-Signal Hardware &amp; Digital Control</div>
+        <h3>DAC-D01 — Thermal Tracking &amp; Paired Analog Budget</h3>
+      </div>
+      <span class="badge b-fail">Analog STOP · Firmware Mask Found</span>
+    </div>
+    <p class="card-tagline">
+      Independent simulation of <strong>4,096 synthetic stereo boards</strong> (8,192 board-rate records, 24,576 histories, <strong>832,359,628,800</strong> controller slots; nodal analysis matching SPICE within <strong>0.0002 dB</strong>; strictly simulation-only).
+    </p>
+    <div class="kpi-row">
+      <div class="kpi"><strong>5 / 5 Fail</strong><span>Physical stereo build gates → disciplined STOP</span></div>
+      <div class="kpi"><strong>100% → 56%</strong><span>Live controller win rate (ideal scalar vs. ±25 ppm/K r25)</span></div>
+      <div class="kpi"><strong>−162.93 dBr</strong><span>2× blind-step floor via new mask <code>midk_21_31</code></span></div>
+      <div class="kpi"><strong>100.0%</strong><span>64-board balanced <code>r25</code> win rate on untouched 38-bit RTL</span></div>
+    </div>
+
+    <details class="more">
+      <summary>Physical Analog STOP Gates &amp; Digital Control Falsification Details</summary>
+      <div class="more-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Analog Gate</th><th class="num">Measured / Bounded</th><th class="num">Target</th><th>Margin</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Output amplitude (10 kΩ, 0.50 mod.)</td><td class="num">1.54831 V RMS</td><td class="num">4.0 V RMS</td><td><span class="badge b-fail">−8.244 dB</span></td></tr>
+              <tr><td>Thermal DR ceiling (27 °C)</td><td class="num">127.5204 dBA</td><td class="num">132 dBA</td><td><span class="badge b-fail">−4.49 dB</span></td></tr>
+              <tr><td>Op-amp floor vs. SINAD</td><td class="num">121.568 dBA</td><td class="num">122 dBA</td><td><span class="badge b-fail">−0.43 dB</span></td></tr>
+              <tr><td>Logic threshold (<code>SN74LVC2G74</code>)</td><td class="num">VIH ≥ 3.5 V</td><td class="num">3.3 V FPGA</td><td><span class="badge b-fail">Incompatible</span></td></tr>
+              <tr><td>Regulator stability (<code>TPS7A94</code>)</td><td class="num">C_NR/SS &gt; 4.7595 µF</td><td class="num">0.47 µF</td><td><span class="badge b-fail">Unstable</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="clean">
+          <li><strong>Digital falsification:</strong> Baseline <code>orig_21_29</code> (κ = 291.888) beats frozen operation on 1,024/1,024 boards under ideal scalar drift (+28.59 dB 1× / +37.33 dB 2×), collapses to 55.96% / 56.35% under ±25 ppm/K resistor drift (worst loss 49.61 dB; TCR breakdown ~2.5 ppm/K), and factory <code>pair</code> calibration fails catastrophically on wrong-plant boards (0.59% / 0.49%, max loss 80.47 dB).</li>
+          <li><strong>Firmware park-mask discovery:</strong> Exhaustive enumeration found 24 legal 1-row-swap park masks; <code>midk_21_31</code> (κ = 22.896, S = 2⁴², <code>peak_u = 47.11%</code> of 2³⁷, zero extra DSPs/BRAMs) lifts the 2× blind-step floor from −139.01 dBr to −162.93 dBr and hits 100% on the 64-board balanced <code>r25</code> benchmark—while honestly retaining its idle &gt;100 kHz floor penalty and uncanceled DC pedestal.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 9 & 10. HANDOFF CONTRACTS + AUDITS -->
+  <div id="handoff-audits" class="two-col">
+    <section class="card" data-cat="studies">
+      <div class="card-head">
+        <div>
+          <div class="card-kicker">Empirical Study 09 · Verifiable Handoff</div>
+          <h3>Duet H01 &amp; Eden E01 — Handoff Contracts</h3>
+        </div>
+        <span class="badge b-pass">29/29 Caught · 100 Worlds</span>
+      </div>
+      <p class="card-tagline">
+        Executable contracts for byte-level non-interference, single-writer exclusivity, crash/idempotency safety, and blind 32-byte 4-record handoff preservation.
+      </p>
+      <ul class="clean">
+        <li><strong>Duet H01 contract verified:</strong> Reference checker catches <strong>29/29</strong> deliberately broken builds and proves byte-identical recipient output across <strong>100</strong> altered worlds.</li>
+        <li><strong>Typed vs. learned transfer:</strong> A 35-byte typed record held <strong>64/64</strong> vs. 32/64 on retry; a learned cross-model vector scored 85/96 initially but fell to <strong>3/96</strong> under rephrasing; exact same-checkpoint resume matched 36/36 &amp; 32/32 tokens (10.20 s vs. 14.85 s, 3.7–10.4 MB). Overlap gated against <code>L3M</code> (<code>arXiv:2610.19591v1</code>).</li>
+        <li><strong>Eden E01 blind evaluator:</strong> Tests deterministic 4-signal (<code>recent</code>, <code>reuse</code>, <code>local</code>, <code>same</code>) eviction policies fitting in 32 bytes total before downstream queries are revealed.</li>
+      </ul>
+    </section>
+
+    <section class="card" data-cat="studies">
+      <div class="card-head">
+        <div>
+          <div class="card-kicker">Empirical Study 10 · Soundness &amp; Accounting</div>
+          <h3>AnTT Verifier Audit &amp; ARF 02 Ledger</h3>
+        </div>
+        <span class="badge b-warn">E302 Reproduced · 11/11 Ledger</span>
+      </div>
+      <p class="card-tagline">
+        Adversarial soundness reproduction on an emerging dependent-type proof checker (<code>Rattle</code> / <code>AnTT</code>) and strict total-cost accounting for computational vouchers (<code>ARF 02</code>).
+      </p>
+      <ul class="clean">
+        <li><strong>Soundness audit (AnTT):</strong> Clean-cache rebuild reproduced open fault <strong><code>E302</code></strong> (silent proof of <code>False</code> from a true axiom with no warning) and <strong><code>E269</code></strong>; programmatically checked <strong>58</strong> cited source lines (32 GiB compiler omitted locally). Verdict: retain <strong>SPARK</strong> for trusted code.</li>
+        <li><strong>ARF 02 (<em>Rechengutscheine</em>):</strong> Separates <strong>net inference savings</strong> (<code>1 − I/B</code>) from <strong>total cost savings</strong> (<code>1 − C₁/C₀</code>) once verification is billed; <strong>11/11</strong> ledger invariants passed, with full replay held cleanly pending fine-resolution timing free of 10 ms CPU-clock quantization.</li>
+      </ul>
+    </section>
+  </div>
 
   <footer>
-    <span><strong>Rozenregen</strong> · Public Research Showcase</span>
-    <span>Self-contained static document · Zero trackers · Zero external requests</span>
+    <div><strong>Rozenregen</strong> · Self-contained public research &amp; systems portfolio (zero external scripts, fonts, or trackers).</div>
+    <div>Public-safe technical overview · Computational, formal-verification &amp; hardware tracks only.</div>
   </footer>
-
 </div>
+
 <script>
 (function () {
   var root = document.documentElement;
-  var buttons = document.querySelectorAll("[data-set-theme]");
-  function apply(theme) {
-    if (theme === "paper") {
-      root.removeAttribute("data-theme");
-    } else {
-      root.setAttribute("data-theme", theme);
-    }
-    buttons.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-theme") === theme));
+  var themeBtns = document.querySelectorAll('[data-set-theme]');
+  function setTheme(name) {
+    if (name === 'paper') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', name);
+    themeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === name));
+    });
+    try { localStorage.setItem('rozenregen-theme', name); } catch (e) {}
+  }
+  try {
+    var saved = localStorage.getItem('rozenregen-theme');
+    if (saved === 'night' || saved === 'rose' || saved === 'paper') setTheme(saved);
+  } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-set-theme')); });
+  });
+
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  var cards = document.querySelectorAll('section.card[data-cat]');
+  var headings = document.querySelectorAll('.section-heading[data-group]');
+  function setFilter(cat) {
+    filterBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === cat));
+    });
+    cards.forEach(function (c) {
+      c.classList.toggle('hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+    });
+    headings.forEach(function (h) {
+      h.classList.toggle('hidden', cat !== 'all' && h.getAttribute('data-group') !== cat);
     });
   }
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var t = btn.getAttribute("data-set-theme");
-      apply(t);
-      try { localStorage.setItem("rozenregen-theme", t); } catch (e) {}
-    });
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); });
   });
-  try {
-    var saved = localStorage.getItem("rozenregen-theme");
-    if (saved === "paper" || saved === "night" || saved === "rose") {
-      apply(saved);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      apply("night");
-    }
-  } catch (e) {}
 })();
 </script>
 </body>
