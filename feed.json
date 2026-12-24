@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "brand": "Rozenregen",
+  "scope": "non-biological computational systems, formal verification, bare-metal assembly, and mixed-signal physics",
+  "generated_at_iso": "2026-12-24T10:18:00Z",
+  "generated_at_utc": "2026-12-24 10:18 UTC",
+  "window_days": 14,
+  "velocity": {
+    "commits_24h": 3,
+    "commits_7d": 141,
+    "commits_14d": 270,
+    "active_tracks_7d": 10,
+    "active_tracks_14d": 10,
+    "verified_dispatches": 15,
+    "daily_14d": [
+      {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      {
+        "date": "2026-12-12",
+        "count": 57
+      },
+      {
+        "date": "2026-12-13",
+        "count": 16
+      },
+      {
+        "date": "2026-12-14",
+        "count": 50
+      },
+      {
+        "date": "2026-12-15",
+        "count": 6
+      },
+      {
+        "date": "2026-12-16",
+        "count": 0
+      },
+      {
+        "date": "2026-12-17",
+        "count": 0
+      },
+      {
+        "date": "2026-12-18",
+        "count": 0
+      },
+      {
+        "date": "2026-12-19",
+        "count": 39
+      },
+      {
+        "date": "2026-12-20",
+        "count": 14
+      },
+      {
+        "date": "2026-12-21",
+        "count": 62
+      },
+      {
+        "date": "2026-12-22",
+        "count": 13
+      },
+      {
+        "date": "2026-12-23",
+        "count": 13
+      },
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "by_track_14d": [
+      {
+        "track": "BetaEvolve",
+        "projectId": "betaevolve",
+        "commits_7d": 41,
+        "commits_14d": 41,
+        "last_utc": "2026-12-21 03:00 UTC"
+      },
+      {
+        "track": "ArF-27a",
+        "projectId": "arf27a",
+        "commits_7d": 36,
+        "commits_14d": 36,
+        "last_utc": "2026-12-23 05:00 UTC"
+      },
+      {
+        "track": "Studies & Audits",
+        "projectId": "audits",
+        "commits_7d": 32,
+        "commits_14d": 32,
+        "last_utc": "2026-12-23 14:00 UTC"
+      },
+      {
+        "track": "Sol / Soleil",
+        "projectId": "sol",
+        "commits_7d": 10,
+        "commits_14d": 10,
+        "last_utc": "2026-12-21 02:00 UTC"
+      },
+      {
+        "track": "Peacepipe",
+        "projectId": "tooling",
+        "commits_7d": 7,
+        "commits_14d": 26,
+        "last_utc": "2026-12-23 17:00 UTC"
+      },
+      {
+        "track": "Duet H01",
+        "projectId": "audits",
+        "commits_7d": 5,
+        "commits_14d": 5,
+        "last_utc": "2026-12-22 17:00 UTC"
+      },
+      {
+        "track": "Fiamme",
+        "projectId": "fiamme",
+        "commits_7d": 3,
+        "commits_14d": 3,
+        "last_utc": "2026-12-21 03:00 UTC"
+      },
+      {
+        "track": "Sol x Stella",
+        "projectId": "sol",
+        "commits_7d": 3,
+        "commits_14d": 3,
+        "last_utc": "2026-12-23 05:00 UTC"
+      },
+      {
+        "track": "yylva_",
+        "projectId": "tooling",
+        "commits_7d": 2,
+        "commits_14d": 112,
+        "last_utc": "2026-12-19 08:00 UTC"
+      },
+      {
+        "track": "Stella",
+        "projectId": "stella",
+        "commits_7d": 2,
+        "commits_14d": 2,
+        "last_utc": "2026-12-22 03:00 UTC"
+      }
+    ]
+  },
+  "dispatches": [
+    {
+      "iso": "2026-12-23T17:00:00Z",
+      "utc": "2026-12-23 17:00 UTC",
+      "track": "Peacepipe",
+      "kind": "verified",
+      "delta": "10,724 QED · 0/99,840 escapes · 0 bit-diffs",
+      "summary": "DCSA-Trellis V2-10X DSD modulator: 10,724 machine-checked obligations (14/14 monolithic Z3 FPSort(11,53) closure on evolved champion), AVX2/FMA MXCSR.DE=0 engine, 215.04 dB DSD512 round-trip.",
+      "projectId": "tooling"
+    },
+    {
+      "iso": "2026-12-23T14:00:00Z",
+      "utc": "2026-12-23 14:00 UTC",
+      "track": "B1-04",
+      "kind": "verified",
+      "delta": "17/17 exact rational tests · b==c collapse proved",
+      "summary": "Proved telescoped extent bound collapses to max(0,(u_bar-1)*S_b(K)) under b==c (vacuous for u_bar<=1); resonator planes require exact-rational adversarial input-sign search.",
+      "projectId": "audits"
+    },
+    {
+      "iso": "2026-12-23T05:00:00Z",
+      "utc": "2026-12-23 05:00 UTC",
+      "track": "Sol x Stella",
+      "kind": "verified",
+      "delta": "2,600/4,000 race fixed + Registrar.lean pilot",
+      "summary": "Serialized multi-worker verifier admission (eliminating ~2,600/4,000 prod and ~50/4,000 RQ4 race false-accepts) and added Registrar.lean pilot proof for live build swaps.",
+      "projectId": "sol"
+    },
+    {
+      "iso": "2026-12-23T05:00:00Z",
+      "utc": "2026-12-23 05:00 UTC",
+      "track": "ArF-27a",
+      "kind": "gate",
+      "delta": "OBL-6 no-heap gate + honest check labels + press-pos fix",
+      "summary": "Replaced mislabeled check banner with 6 explicit static rules incl. OBL-6 build failure on malloc/free/strdup, preserved files on failed save, and fixed click-target press drift.",
+      "projectId": "arf27a"
+    },
+    {
+      "iso": "2026-12-22T17:00:00Z",
+      "utc": "2026-12-22 17:00 UTC",
+      "track": "Duet H01",
+      "kind": "audit",
+      "delta": "107/107 checksums · d' 1.07 pretrained vs 1.95 random",
+      "summary": "Independent audit reproduced 750/768 headline but refuted LLM-communication framing (inputs match Gaussian noise; pretrained weights halve separation) -> new 'manifold tax' program.",
+      "projectId": "audits"
+    },
+    {
+      "iso": "2026-12-22T03:00:00Z",
+      "utc": "2026-12-22 03:00 UTC",
+      "track": "Stella",
+      "kind": "erratum",
+      "delta": "2,040x-5,056x withdrawn -> 70 us / 307x in-process",
+      "summary": "Erratum withdrew cached-constant compile speedups; fresh per-task 5-rep timing measured 70 us CapSSA (307x) / 170 us HolyC (123x) in-process vs 21.2 ms gcc -O2 (0.54x cold); 1,000/1,000 admissions & 704/704 property tests reproduced.",
+      "projectId": "stella"
+    },
+    {
+      "iso": "2026-12-21T20:00:00Z",
+      "utc": "2026-12-21 20:00 UTC",
+      "track": "AnTT / Rattle",
+      "kind": "audit",
+      "delta": "E302 silent False reproduced · 6/10 awk misses",
+      "summary": "Clean-cache rebuild confirmed silent False (E302, 0 warnings); audit of 58 citations and 10 seeded assembly faults showed line-level awk check missed 6/10 -> real prover required.",
+      "projectId": "audits"
+    },
+    {
+      "iso": "2026-12-21T04:00:00Z",
+      "utc": "2026-12-21 04:00 UTC",
+      "track": "BetaEvolve",
+      "kind": "verified",
+      "delta": "9,040 matched rechecks · 5,907 evals · 281-proof transfer fail",
+      "summary": "Value-of-discovery study on 32 Lean 4.19.0 modules recorded 9,040 matched rechecks, 5,907 follow-up evals, 487 stopped states, and honestly reported a failed transfer forecast on 281 additional proofs.",
+      "projectId": "betaevolve"
+    },
+    {
+      "iso": "2026-12-21T03:00:00Z",
+      "utc": "2026-12-21 03:00 UTC",
+      "track": "Fiamme",
+      "kind": "verified",
+      "delta": "139 ns plan · 81.7 -> 6.0 MiB RSS · 24 B Lua bindings",
+      "summary": "Freestanding 10,121 B x86-64 router with live SQLite host, packed 512-table indexes, and Stella-verified versioned native Lua contracts (Lua closes before traffic).",
+      "projectId": "fiamme"
+    },
+    {
+      "iso": "2026-12-21T02:00:00Z",
+      "utc": "2026-12-21 02:00 UTC",
+      "track": "Sol / Soleil",
+      "kind": "verified",
+      "delta": "7 B gap proved in Lean · 354 B -> 95 B clip lowering",
+      "summary": "Proved 7-byte publication gap (0.361% < 1% threshold) in Lean 4, replayed multi-build lineage across 64,512 native calls, and lowered saturating accumulator to 95 B shared x86-64.",
+      "projectId": "sol"
+    },
+    {
+      "iso": "2026-12-20T18:00:00Z",
+      "utc": "2026-12-20 18:00 UTC",
+      "track": "Duet H01",
+      "kind": "verified",
+      "delta": "29/29 bugs caught · 100 worlds byte-identical · 458k fuzz",
+      "summary": "Verified 7/7 leaf routines and 262-message SHA-256 contract across 35/35 Linux 6.18 tests, fuzzed 458,259 malformed connections in 14 s, and compared 35 B typed record (64/64) vs vector (3/96).",
+      "projectId": "audits"
+    },
+    {
+      "iso": "2026-12-19T18:00:00Z",
+      "utc": "2026-12-19 18:00 UTC",
+      "track": "ArF-27a",
+      "kind": "milestone",
+      "delta": "arf-comp nested Wayland compositor in pure x86-64",
+      "summary": "Landed nested Wayland compositor speaking wl_compositor v4, wl_shm v1, and xdg_wm_base v2 directly in zero-heap x86-64 assembly with 1,024-slot per-client hash tables.",
+      "projectId": "arf27a"
+    },
+    {
+      "iso": "2026-12-19T08:00:00Z",
+      "utc": "2026-12-19 08:00 UTC",
+      "track": "Peacepipe",
+      "kind": "milestone",
+      "delta": "ZDF-SVF + linear-phase + adaptive EQ + studio deck",
+      "summary": "Added zero-delay-feedback SVF, linear-phase, and adaptive EQ stages to the lock-free PipeWire DSP daemon alongside a music studio deck, library engine, and player plugin.",
+      "projectId": "tooling"
+    },
+    {
+      "iso": "2026-12-18T12:00:00Z",
+      "utc": "2026-12-18 12:00 UTC",
+      "track": "DAC-D01",
+      "kind": "gate",
+      "delta": "5 hardware STOP gates · midk_21_31 -162.93 dBr (100% r25)",
+      "summary": "Halted full stereo physical build on 5 analog/datasheet gates across 4,096 simulated boards (0.0002 dB SPICE agreement) while discovering balanced legal RTL mask midk_21_31.",
+      "projectId": "dac"
+    },
+    {
+      "iso": "2026-12-14T13:00:00Z",
+      "utc": "2026-12-14 13:00 UTC",
+      "track": "yylva_",
+      "kind": "verified",
+      "delta": "-51.8% peak RSS (54.6 MiB) · 3.46 ms 10k-msg tail",
+      "summary": "Reduced native conversation memory (113.2 -> 54.6 MiB peak, 8.2 MiB idle), cut 10k-message p99 tail 14.6x to 4.38 ms, and shipped verified offline Linux package & Qt workspace.",
+      "projectId": "tooling"
+    }
+  ]
+}
